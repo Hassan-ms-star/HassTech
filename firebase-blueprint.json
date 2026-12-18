@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Per-user check-in workspace preferences and active session tag.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the workspace owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional display name of the signed-in host."
+        },
+        "activeSessionTag": {
+          "type": "string",
+          "description": "Optional active session or event label applied to new check-ins."
+        },
+        "cooldownMinutes": {
+          "type": "integer",
+          "description": "Minutes during which a repeat check-in displays a duplicate caution."
+        },
+        "useDarkTheme": {
+          "type": "boolean",
+          "description": "Whether the app renders in dark optical studio theme."
+        },
+        "showGrid": {
+          "type": "boolean",
+          "description": "Whether composition guide lines are shown on the camera viewfinder."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on every update."
+        }
+      },
+      "required": ["userId", "createdAt", "updatedAt"]
+    },
+    "Person": {
+      "title": "Person",
+      "description": "An enrolled participant with a consented reference thumbnail and verified appearance counter.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Display name of the enrolled person (1 to 60 characters)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Optional short role or group label (up to 40 characters)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional host notes (up to 300 characters)."
+        },
+        "photoBase64": {
+          "type": "string",
+          "description": "Optional compact JPEG reference thumbnail encoded as base64 (max 35000 chars)."
+        },
+        "consentRecorded": {
+          "type": "boolean",
+          "description": "Whether the host confirmed the person consented to storing a reference photo."
+        },
+        "appearanceCount": {
+          "type": "integer",
+          "description": "Total number of verified appearances logged for this person."
+        },
+        "firstSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp of first enrollment/appearance (FieldValue.serverTimestamp())."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the most recent verified appearance (FieldValue.serverTimestamp())."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp of profile creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "consentRecorded",
+        "appearanceCount",
+        "firstSeenAt",
+        "lastSeenAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Appearance": {
+      "title": "Appearance",
+      "description": "An immutable verified check-in or enrollment appearance log entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "personId": {
+          "type": "string",
+          "description": "Document ID of the associated Person under /users/{userId}/people."
+        },
+        "personName": {
+          "type": "string",
+          "description": "Denormalized name of the person at the time of appearance."
+        },
+        "occurrenceNumber": {
+          "type": "integer",
+          "description": "Sequential 1-based count of this appearance for the person."
+        },
+        "method": {
+          "type": "string",
+          "enum": ["AI_VERIFIED", "MANUAL", "ENROLLMENT"],
+          "description": "How the appearance was confirmed."
+        },
+        "confidenceTier": {
+          "type": "string",
+          "enum": ["HIGH", "MEDIUM", "LOW", "NONE"],
+          "description": "Confidence bucket reported for the visual match."
+        },
+        "confidencePercent": {
+          "type": "integer",
+          "description": "Confidence percentage from 0 to 100."
+        },
+        "aiSummary": {
+          "type": "string",
+          "description": "Optional brief visual comparison note returned during verification."
+        },
+        "sessionTag": {
+          "type": "string",
+          "description": "Optional event or session label for this check-in."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note entered by the operator."
+        },
+        "snapshotBase64": {
+          "type": "string",
+          "description": "Optional compact JPEG thumbnail of the captured check-in frame (max 25000 chars)."
+        },
+        "appearedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp of the appearance (FieldValue.serverTimestamp())."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp of record creation (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "personId",
+        "personName",
+        "occurrenceNumber",
+        "method",
+        "confidenceTier",
+        "confidencePercent",
+        "appearedAt",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Owner-isolated user workspace settings document."
+    },
+    "/users/{userId}/people/{personId}": {
+      "schema": { "$ref": "#/entities/Person" },
+      "description": "Owner-isolated roster of enrolled people and appearance totals."
+    },
+    "/users/{userId}/appearances/{appearanceId}": {
+      "schema": { "$ref": "#/entities/Appearance" },
+      "description": "Owner-isolated immutable log of verified appearance check-ins."
+    }
+  }
+}

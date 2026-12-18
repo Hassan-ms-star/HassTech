@@ -1,0 +1,6 @@
+{
+  "name": "TallyCam",
+  "description": "Verify returning appearances and count check-ins with a live camera, smart photo matching, and an attendance history log.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

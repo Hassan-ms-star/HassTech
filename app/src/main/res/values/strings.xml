@@ -1,0 +1,193 @@
+<resources>
+    <string name="app_name">TallyCam</string>
+
+    <!-- Navigation -->
+    <string name="nav_verify">Verify</string>
+    <string name="nav_people">People</string>
+    <string name="nav_history">History</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_eyebrow">OPTICAL APPEARANCE LOG</string>
+    <string name="auth_headline">Verify every returning appearance.</string>
+    <string name="auth_subtitle">Capture a frame with your camera, compare against consented profiles, and keep an accurate count synced to your account.</string>
+    <string name="auth_feature_camera_title">Live camera check-in</string>
+    <string name="auth_feature_camera_desc">Snap a photo or pick one from your library with optional session tags.</string>
+    <string name="auth_feature_match_title">Smart match &amp; review</string>
+    <string name="auth_feature_match_desc">AI compares reference portraits side by side while you stay in control before logging.</string>
+    <string name="auth_feature_sync_title">Private synced history</string>
+    <string name="auth_feature_sync_desc">Every enrolled person and timestamped count stays private to your Google account.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_checking_session">Checking session…</string>
+    <string name="auth_privacy_note">Profiles and appearance logs are private to your account and require participant consent.</string>
+    <string name="auth_hero_cd">TallyCam optical lens illustration</string>
+
+    <!-- Verify / Camera Screen -->
+    <string name="mode_verify">Verify</string>
+    <string name="mode_enroll">Enroll</string>
+    <string name="camera_permission_title">Camera access needed</string>
+    <string name="camera_permission_body">TallyCam uses your camera to capture a quick frame and verify how many times someone has appeared. You can also verify using a photo from your library.</string>
+    <string name="camera_permission_grant">Enable Camera</string>
+    <string name="camera_permission_denied_hint">If you chose “Don’t allow,” enable Camera in Android App Settings or pick a photo below.</string>
+    <string name="camera_open_settings">Open Settings</string>
+    <string name="action_pick_photo">Choose Photo</string>
+    <string name="cd_pick_photo">Choose photo from library</string>
+    <string name="cd_toggle_flash">Toggle camera flash</string>
+    <string name="cd_flip_camera">Switch front or rear camera</string>
+    <string name="cd_shutter_verify">Capture and verify appearance</string>
+    <string name="cd_shutter_enroll">Capture photo to enroll new person</string>
+    <string name="cd_account_menu">Workspace and account settings</string>
+    <string name="cd_session_tag">Change active session label</string>
+    <string name="status_align_verify">Center subject &amp; tap to verify</string>
+    <string name="status_align_enroll">Center subject &amp; tap to enroll</string>
+    <string name="status_first_enroll">No profiles yet — capture to enroll #1</string>
+    <string name="status_low_light">Low light — consider using flash</string>
+    <string name="status_capturing">Capturing frame…</string>
+    <string name="status_analyzing">Comparing against %1$d %2$s…</string>
+    <string name="status_checking_frame">Checking captured frame…</string>
+    <string name="word_profile">profile</string>
+    <string name="word_profiles">profiles</string>
+    <string name="hud_enrolled_today">%1$d enrolled · %2$d today</string>
+    <string name="toast_appearance_logged">%1$s · Appearance #%2$d logged</string>
+    <string name="toast_person_enrolled">%1$s enrolled · Appearance #1</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_view">View</string>
+
+    <!-- Verification & Enrollment Sheet -->
+    <string name="sheet_verify_title">Verification Result</string>
+    <string name="sheet_enroll_title">Enroll New Person</string>
+    <string name="sheet_match_found">Match Found</string>
+    <string name="sheet_review_match">Review Suggested Match</string>
+    <string name="sheet_no_match">No Matching Profile</string>
+    <string name="sheet_first_person">Ready for First Profile</string>
+    <string name="sheet_ai_unavailable">Automatic check unavailable</string>
+    <string name="label_captured">CAPTURED</string>
+    <string name="label_reference">REFERENCE</string>
+    <string name="badge_confidence_high">HIGH · %1$d%%</string>
+    <string name="badge_confidence_medium">REVIEW · %1$d%%</string>
+    <string name="badge_confidence_low">LOW · %1$d%%</string>
+    <string name="badge_faces_single">1 face detected</string>
+    <string name="badge_faces_multi">%1$d faces detected</string>
+    <string name="badge_faces_none">No clear face detected</string>
+    <string name="badge_checked_limit">Checked %1$d most recent profiles</string>
+    <string name="label_appearance_transition">Appearance count</string>
+    <string name="label_last_seen">Last seen %1$s</string>
+    <string name="cooldown_warning">Already logged %1$s ago. Confirm only if this is a separate appearance.</string>
+    <string name="multi_face_warning">Multiple people detected. Confirm you are logging the intended person.</string>
+    <string name="no_face_warning">No clear person detected in this frame. Retake for best accuracy.</string>
+    <string name="btn_confirm_appearance">Confirm Appearance #%1$d</string>
+    <string name="btn_pick_different">Pick Different Person</string>
+    <string name="btn_match_existing">Match Existing Person</string>
+    <string name="btn_enroll_new">Enroll as New Person</string>
+    <string name="btn_retry_ai">Retry AI Check</string>
+    <string name="btn_retake">Retake</string>
+    <string name="btn_save_enroll">Save &amp; Log Appearance #1</string>
+    <string name="btn_saving">Saving…</string>
+    <string name="label_possible_matches">Other possible matches</string>
+    <string name="label_select_person">Select an enrolled person</string>
+    <string name="field_full_name">Full name</string>
+    <string name="field_full_name_hint">e.g. Maya Lin</string>
+    <string name="field_label">Role or group (optional)</string>
+    <string name="field_label_hint">e.g. Member, Guest, Student</string>
+    <string name="field_notes">Notes (optional)</string>
+    <string name="field_checkin_note">Check-in note (optional)</string>
+    <string name="field_checkin_note_hint">e.g. Front desk, arrived on time</string>
+    <string name="field_session_tag">Session label</string>
+    <string name="consent_checkbox">Participant consented to saving this reference photo for appearance checks.</string>
+    <string name="error_name_required">Enter a name (1–60 characters).</string>
+    <string name="error_consent_required">Please confirm participant consent before enrolling.</string>
+
+    <!-- People Screen -->
+    <string name="people_title">People</string>
+    <string name="people_kpi_enrolled">ENROLLED</string>
+    <string name="people_kpi_total">TOTAL SEEN</string>
+    <string name="people_kpi_today">TODAY</string>
+    <string name="people_search_hint">Search name or group…</string>
+    <string name="sort_most_seen">Most seen</string>
+    <string name="sort_recent">Recent</string>
+    <string name="sort_alpha">A–Z</string>
+    <string name="people_empty_title">No one enrolled yet</string>
+    <string name="people_empty_body">Capture someone’s photo or import one from your library to start counting verified appearances.</string>
+    <string name="people_empty_cta_camera">Enroll with Camera</string>
+    <string name="people_empty_cta_photo">Enroll from Photo</string>
+    <string name="people_no_results">No profiles match “%1$s”.</string>
+    <string name="fab_enroll">Enroll</string>
+    <string name="visits_singular">1 time</string>
+    <string name="visits_plural">%1$d times</string>
+    <string name="cd_clear_search">Clear search</string>
+
+    <!-- History Screen -->
+    <string name="history_title">History</string>
+    <string name="history_subtitle">%1$d verified %2$s logged</string>
+    <string name="word_appearance">appearance</string>
+    <string name="word_appearances">appearances</string>
+    <string name="filter_all">All</string>
+    <string name="filter_today">Today</string>
+    <string name="filter_ai">AI matched</string>
+    <string name="filter_manual">Manual</string>
+    <string name="filter_enrollment">Enrolled</string>
+    <string name="method_ai_label">AI · %1$d%%</string>
+    <string name="method_manual_label">Manual</string>
+    <string name="method_enrollment_label">Enrolled</string>
+    <string name="history_empty_title">No appearances logged yet</string>
+    <string name="history_empty_body">Every verified check-in and new enrollment appears here with its count and timestamp.</string>
+    <string name="history_empty_cta">Open Camera</string>
+    <string name="history_filter_empty">No appearances match the active filter.</string>
+
+    <!-- Person Detail -->
+    <string name="detail_back_cd">Back to people</string>
+    <string name="detail_edit_cd">Edit profile</string>
+    <string name="detail_delete_cd">Delete profile</string>
+    <string name="detail_consent_badge">Photo consent recorded</string>
+    <string name="detail_total_label">VERIFIED APPEARANCES</string>
+    <string name="detail_first_seen">FIRST SEEN</string>
+    <string name="detail_last_seen">LAST SEEN</string>
+    <string name="detail_this_week">LAST 7 DAYS</string>
+    <string name="detail_cadence_title">7-Day Activity</string>
+    <string name="detail_btn_camera_verify">Verify with Camera</string>
+    <string name="detail_btn_quick_log">Log +1 Manually</string>
+    <string name="detail_timeline_title">Appearance Log</string>
+    <string name="detail_timeline_empty">No individual check-in entries remaining.</string>
+    <string name="detail_not_found">Profile not found or already deleted.</string>
+    <string name="dialog_edit_title">Edit Profile</string>
+    <string name="dialog_update_photo">Replace Photo</string>
+    <string name="dialog_save">Save</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_delete_person_title">Delete %1$s?</string>
+    <string name="dialog_delete_person_body">This permanently removes the profile, reference photo, and all %1$d logged appearances.</string>
+    <string name="dialog_delete">Delete</string>
+    <string name="dialog_delete_entry_title">Remove appearance #%1$d?</string>
+    <string name="dialog_delete_entry_body">This deletes the entry and reduces %1$s’s total count by 1.</string>
+    <string name="dialog_remove">Remove</string>
+    <string name="dialog_quick_log_title">Log manual appearance?</string>
+    <string name="dialog_quick_log_body">Record appearance #%1$d for %2$s without capturing a new camera frame.</string>
+    <string name="dialog_confirm">Confirm</string>
+    <string name="cd_remove_entry">Remove appearance entry</string>
+
+    <!-- Session & Account Settings -->
+    <string name="session_sheet_title">Active Session Label</string>
+    <string name="session_sheet_body">Tag upcoming verified appearances to group check-ins by shift, class, or event.</string>
+    <string name="session_custom_hint">Custom session label</string>
+    <string name="session_apply">Set Active</string>
+    <string name="account_sheet_title">Workspace &amp; Account</string>
+    <string name="account_signed_in_as">Signed in with Google</string>
+    <string name="setting_dark_theme">Optical dark theme</string>
+    <string name="setting_dark_theme_desc">High-contrast charcoal surfaces suited for camera work</string>
+    <string name="setting_grid">Viewfinder gridlines</string>
+    <string name="setting_grid_desc">Show subtle rule-of-thirds guides in the camera preview</string>
+    <string name="setting_cooldown">Duplicate caution window</string>
+    <string name="setting_cooldown_desc">Warn if the same person is logged again within this many minutes</string>
+    <string name="cooldown_off">Off</string>
+    <string name="cooldown_minutes">%1$d min</string>
+    <string name="btn_sign_out">Sign Out</string>
+    <string name="cd_person_portrait">Portrait of %1$s</string>
+    <string name="cd_captured_frame">Captured verification frame</string>
+    <string name="cd_empty_roster">No enrolled profiles illustration</string>
+    <string name="error_generic_load">Could not load records. Please check your connection.</string>
+    <string name="btn_retry">Retry</string>
+    <string name="flash_auto">Auto</string>
+    <string name="flash_on">On</string>
+    <string name="flash_off">Off</string>
+    <string name="default_session_general">General</string>
+    <string name="select_person_placeholder">Select a person on the left to inspect their appearance count and check-in history.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-tallycam-b7b0e8f2-bb58-4e60-b46e-2026bff7dfd1</string>
+    <string name="recaptcha_site_key" translatable="false">6LcJxkouAAAAAE3rH5tlMheGBX8k7Z6IMwLK85ol</string>
+</resources>

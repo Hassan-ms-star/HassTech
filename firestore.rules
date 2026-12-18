@@ -1,0 +1,193 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Security Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidUserSettings(data, userId) {
+      return data.keys().hasAll(['userId', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly([
+               'userId', 'displayName', 'activeSessionTag',
+               'cooldownMinutes', 'useDarkTheme', 'showGrid',
+               'createdAt', 'updatedAt'
+             ]) &&
+             data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+             (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 100)) &&
+             (!('activeSessionTag' in data) || (data.activeSessionTag is string && data.activeSessionTag.size() >= 1 && data.activeSessionTag.size() <= 40)) &&
+             (!('cooldownMinutes' in data) || (data.cooldownMinutes is int && data.cooldownMinutes >= 0 && data.cooldownMinutes <= 60)) &&
+             (!('useDarkTheme' in data) || data.useDarkTheme is bool) &&
+             (!('showGrid' in data) || data.showGrid is bool) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidPerson(data, userId) {
+      return data.keys().hasAll([
+               'userId', 'fullName', 'consentRecorded', 'appearanceCount',
+               'firstSeenAt', 'lastSeenAt', 'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'userId', 'fullName', 'label', 'notes', 'photoBase64',
+               'consentRecorded', 'appearanceCount',
+               'firstSeenAt', 'lastSeenAt', 'createdAt', 'updatedAt'
+             ]) &&
+             data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+             data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 60 &&
+             (!('label' in data) || (data.label is string && data.label.size() <= 40)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+             (!('photoBase64' in data) || (data.photoBase64 is string && data.photoBase64.size() <= 35000)) &&
+             data.consentRecorded is bool &&
+             data.appearanceCount is int && data.appearanceCount >= 0 && data.appearanceCount <= 1000000 &&
+             isValidTimestamp(data.firstSeenAt) &&
+             isValidTimestamp(data.lastSeenAt) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAppearance(data, userId) {
+      return data.keys().hasAll([
+               'userId', 'personId', 'personName', 'occurrenceNumber',
+               'method', 'confidenceTier', 'confidencePercent',
+               'appearedAt', 'createdAt'
+             ]) &&
+             data.keys().hasOnly([
+               'userId', 'personId', 'personName', 'occurrenceNumber',
+               'method', 'confidenceTier', 'confidencePercent',
+               'aiSummary', 'sessionTag', 'note', 'snapshotBase64',
+               'appearedAt', 'createdAt'
+             ]) &&
+             data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+             isValidId(data.personId) &&
+             data.personName is string && data.personName.size() >= 1 && data.personName.size() <= 60 &&
+             data.occurrenceNumber is int && data.occurrenceNumber >= 1 && data.occurrenceNumber <= 1000000 &&
+             data.method is string && data.method in ['AI_VERIFIED', 'MANUAL', 'ENROLLMENT'] &&
+             data.confidenceTier is string && data.confidenceTier in ['HIGH', 'MEDIUM', 'LOW', 'NONE'] &&
+             data.confidencePercent is int && data.confidencePercent >= 0 && data.confidencePercent <= 100 &&
+             (!('aiSummary' in data) || (data.aiSummary is string && data.aiSummary.size() <= 300)) &&
+             (!('sessionTag' in data) || (data.sessionTag is string && data.sessionTag.size() <= 40)) &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 200)) &&
+             (!('snapshotBase64' in data) || (data.snapshotBase64 is string && data.snapshotBase64.size() <= 25000)) &&
+             isValidTimestamp(data.appearedAt) &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserSettings(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserSettings(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action: Update workspace preferences
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'displayName', 'activeSessionTag', 'cooldownMinutes',
+                           'useDarkTheme', 'showGrid', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /people/{personId} {
+        allow get: if isOwner(userId) && isValidId(personId);
+        // Subcollection list is strictly isolated by the {userId} wildcard
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(personId) &&
+                         isValidPerson(incoming(), userId) &&
+                         incoming().appearanceCount >= 0 &&
+                         incoming().appearanceCount <= 1;
+
+        allow update: if isOwner(userId) &&
+                         isValidId(personId) &&
+                         isValidPerson(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().firstSeenAt == existing().firstSeenAt &&
+                         incoming().consentRecorded == existing().consentRecorded &&
+                         (
+                           // Action: Edit enrolled profile details or reference portrait
+                           (
+                             incoming().diff(existing()).affectedKeys().hasOnly([
+                               'fullName', 'label', 'notes', 'photoBase64', 'updatedAt'
+                             ]) &&
+                             incoming().appearanceCount == existing().appearanceCount &&
+                             incoming().lastSeenAt == existing().lastSeenAt
+                           ) ||
+                           // Action: Record a single verified appearance (+1)
+                           (
+                             incoming().diff(existing()).affectedKeys().hasOnly([
+                               'appearanceCount', 'lastSeenAt', 'updatedAt'
+                             ]) &&
+                             incoming().appearanceCount == existing().appearanceCount + 1
+                           ) ||
+                           // Action: Undo or remove a single appearance (-1)
+                           (
+                             incoming().diff(existing()).affectedKeys().hasOnly([
+                               'appearanceCount', 'lastSeenAt', 'updatedAt'
+                             ]) &&
+                             incoming().appearanceCount == existing().appearanceCount - 1 &&
+                             incoming().appearanceCount >= 0
+                           )
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(personId);
+      }
+
+      match /appearances/{appearanceId} {
+        allow get: if isOwner(userId) && isValidId(appearanceId);
+        // Subcollection list is strictly isolated by the {userId} wildcard
+        allow list: if isOwner(userId);
+
+        // Enforce static validation before relational existsAfter() check
+        allow create: if isOwner(userId) &&
+                         isValidId(appearanceId) &&
+                         isValidAppearance(incoming(), userId) &&
+                         existsAfter(/databases/$(database)/documents/users/$(userId)/people/$(incoming().personId));
+
+        // Appearance log entries are immutable audit records
+        allow update: if false;
+
+        allow delete: if isOwner(userId) && isValidId(appearanceId);
+      }
+    }
+  }
+}
